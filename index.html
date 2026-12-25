@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your key</title>
+<style>body{font-family:system-ui,sans-serif;background:#141824;color:#fff;text-align:center;padding:15vh 16px}
+code{display:block;margin:24px auto;font-size:18px;word-break:break-all;color:#FFC84A}
+button{padding:10px 24px;font-size:16px}</style>
+<h1>Your key</h1>
+<code id="k"></code>
+<button id="c">Copy key</button>
+<script>
+const key = new URLSearchParams(location.search).get("key");
+document.getElementById("k").textContent = key || "No key found. Start again from the Get key button.";
+document.getElementById("c").onclick = () => key && navigator.clipboard.writeText(key);
+</script>
